@@ -1,0 +1,17 @@
+export component MapView inherits Rectangle {
+    in property <image> map;
+    in property <float> camera-x;
+    in property <float> camera-y;
+    in property <float> zoom: 1;
+
+    background: black;
+    clip: true;
+
+    Image {
+        source: root.map;
+        width: root.map.width * root.zoom * 1px;
+        height: root.map.height * root.zoom * 1px;
+        x: root.width / 2 - root.camera-x * root.zoom * 1px;
+        y: root.height / 2 - root.camera-y * root.zoom * 1px;
+    }
+}
