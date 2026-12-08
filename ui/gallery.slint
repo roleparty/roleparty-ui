@@ -1,5 +1,9 @@
 import { Theme } from "theme.slint";
 import { MapView } from "map-view.slint";
+import { Icons } from "icons.slint";
+import { Icon } from "icon.slint";
+import { BrandIcon } from "brand.slint";
+import { Loader } from "loader.slint";
 import { Headline, Title, Subtitle, LargeBodyText, BodyText, SmallBodyText } from "text.slint";
 
 component Swatch inherits Rectangle {
@@ -37,6 +41,19 @@ export component Gallery inherits Window {
         SmallBodyText {
             text: "Small Body Text - Maecenas pulvinar fermentum nibh ac vehicula. Sed eget mauris at mi semper laoreet. In hac habitasse platea dictumst. Suspendisse ornare gravida ex, vehicula tristique sem lobortis sed. Pellentesque sagittis augue arcu, vitae luctus felis semper eget. Aliquam erat volutpat. Nunc hendrerit magna ac pretium ullamcorper. Phasellus eget arcu eros. Fusce egestas, magna vitae rutrum bibendum, metus ligula fringilla lorem, eu faucibus libero urna ac ipsum.";
             horizontal-stretch: 1;
+        }
+
+        HorizontalLayout {
+            spacing: 16px;
+            alignment: start;
+
+            BrandIcon { }
+            Icon { source: Icons.tabletop; }
+            Icon { source: Icons.map; }
+            Icon { source: Icons.refresh; }
+            Icon { source: Icons.confirm; tint: Theme.primary; }
+            Icon { source: Icons.cancel; tint: Theme.error; }
+            Loader { }
         }
 
         HorizontalLayout {

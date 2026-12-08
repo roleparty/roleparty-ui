@@ -1,0 +1,17 @@
+import { Theme } from "theme.slint";
+import { Icons } from "icons.slint";
+import { Icon } from "icon.slint";
+
+export component Loader {
+    in property <length> size: 24px;
+
+    accessible-role: progress-indicator;
+    accessible-label: "Loading";
+
+    Icon {
+        size: root.size;
+        tint: Theme.primary;
+        source: Icons.loader;
+        transform-rotation: mod(animation-tick(), 1s) / 1s * 360deg;
+    }
+}

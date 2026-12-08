@@ -1,0 +1,14 @@
+import { Theme } from "theme.slint";
+import { Icons } from "icons.slint";
+import { Icon } from "icon.slint";
+
+export component BrandIcon {
+    accessible-role: image;
+    accessible-label: "Roleparty";
+
+    Icon {
+        size: 96px;
+        tint: Theme.primary;
+        source: Icons.roleparty;
+    }
+}
