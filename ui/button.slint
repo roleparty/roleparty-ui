@@ -1,0 +1,92 @@
+import { Theme } from "theme.slint";
+import { Icon } from "icon.slint";
+
+export enum ButtonSize { large, normal, small }
+
+export component Button {
+    in property <image> icon;
+    in property <string> text;
+    in property <string> label: root.text;
+    in property <ButtonSize> size: ButtonSize.normal;
+    in property <bool> enabled: true;
+
+    callback clicked();
+
+    property <length> button-height: root.size == ButtonSize.large ? 48px : root.size == ButtonSize.normal ? 40px : 32px;
+    property <length> text-size: root.size == ButtonSize.large ? 16px : root.size == ButtonSize.normal ? 14px : 12px;
+    property <length> text-letter-spacing: root.size == ButtonSize.large ? 0.3px : root.size == ButtonSize.normal ? 0.2px : 0.1px;
+    property <length> text-leading: root.size == ButtonSize.large ? 8px : root.size == ButtonSize.normal ? 6px : 4px;
+    property <length> text-trailing: root.size == ButtonSize.large ? 10px : root.size == ButtonSize.normal ? 8px : 6px;
+    property <length> icon-size: root.size == ButtonSize.large ? 28px : root.size == ButtonSize.normal ? 24px : 20px;
+    property <length> content-padding: (root.button-height - root.icon-size) / 2;
+    property <color> content-color: root.enabled ? Theme.fg-high : Theme.fg-high.with-alpha(0.5);
+    property <color> icon-color: root.enabled ? Theme.primary : Theme.fg-high.with-alpha(0.5);
+
+    height: root.button-height;
+    min-width: root.button-height;
+    accessible-role: button;
+    accessible-label: root.label;
+    accessible-enabled: root.enabled;
+    accessible-action-default => {
+        if (root.enabled) {
+            root.clicked();
+        }
+    }
+
+    Rectangle {
+        border-radius: Theme.radius-sm;
+        border-width: 2px;
+        background: !root.enabled ? Theme.background(1).with-alpha(0.5) : touch.pressed ? Theme.background(2) : Theme.background(1);
+        border-color: !root.enabled ? Theme.border(1).with-alpha(0.5) : touch.has-hover || focus.has-focus ? Theme.border(2) : Theme.border(1);
+        animate background, border-color { duration: 150ms; easing: ease-out; }
+
+        HorizontalLayout {
+            padding-left: root.content-padding;
+            padding-right: root.text == "" ? root.content-padding : 0px;
+            padding-top: root.content-padding;
+            padding-bottom: root.content-padding;
+            alignment: center;
+
+            Icon {
+                source: root.icon;
+                size: root.icon-size;
+                tint: root.icon-color;
+            }
+
+            if root.text != "": HorizontalLayout {
+                padding-left: root.text-leading;
+                padding-right: root.text-trailing;
+
+                Text {
+                    text: root.text;
+                    font-family: Theme.font-body;
+                    font-size: root.text-size;
+                    letter-spacing: root.text-letter-spacing;
+                    color: root.content-color;
+                    vertical-alignment: center;
+                    font-weight: 500;
+                    animate color { duration: 200ms; }
+                }
+            }
+        }
+    }
+
+    focus := FocusScope {
+        enabled: root.enabled;
+        key-pressed(event) => {
+            if (event.text == " " || event.text == "\n") {
+                root.clicked();
+                return accept;
+            }
+            reject
+        }
+    }
+
+    touch := TouchArea {
+        enabled: root.enabled;
+        mouse-cursor: root.enabled ? pointer : default;
+        clicked => {
+            root.clicked();
+        }
+    }
+}

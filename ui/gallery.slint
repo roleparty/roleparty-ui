@@ -4,6 +4,7 @@ import { Icons } from "icons.slint";
 import { Icon } from "icon.slint";
 import { BrandIcon } from "brand.slint";
 import { Loader } from "loader.slint";
+import { Button, ButtonSize } from "button.slint";
 import { Headline, Title, Subtitle, LargeBodyText, BodyText, SmallBodyText } from "text.slint";
 
 component Swatch inherits Rectangle {
@@ -20,6 +21,7 @@ export component Gallery inherits Window {
     VerticalLayout {
         padding: 32px;
         spacing: 16px;
+        alignment: start;
         cross-axis-alignment: start;
 
         Headline { text: "Headline"; }
@@ -46,6 +48,7 @@ export component Gallery inherits Window {
         HorizontalLayout {
             spacing: 16px;
             alignment: start;
+            cross-axis-alignment: center;
 
             BrandIcon { }
             Icon { source: Icons.tabletop; }
@@ -54,6 +57,86 @@ export component Gallery inherits Window {
             Icon { source: Icons.confirm; tint: Theme.primary; }
             Icon { source: Icons.cancel; tint: Theme.error; }
             Loader { }
+        }
+
+        HorizontalLayout {
+            spacing: 8px;
+            alignment: start;
+            cross-axis-alignment: center;
+
+            Button {
+                icon: Icons.tabletop;
+                text: "Large";
+                size: ButtonSize.large;
+            }
+
+            Button {
+                icon: Icons.refresh;
+                label: "Refresh";
+                size: ButtonSize.large;
+            }
+
+            Button {
+                icon: Icons.confirm;
+                text: "Disabled";
+                size: ButtonSize.large;
+                enabled: false;
+            }
+
+            Button {
+                icon: Icons.confirm;
+                label: "Disabled";
+                size: ButtonSize.large;
+                enabled: false;
+            }
+
+            Button {
+                icon: Icons.tabletop;
+                text: "Normal";
+            }
+
+            Button {
+                icon: Icons.refresh;
+                label: "Refresh";
+            }
+
+            Button {
+                icon: Icons.confirm;
+                text: "Disabled";
+                enabled: false;
+            }
+
+            Button {
+                icon: Icons.confirm;
+                label: "Disabled";
+                enabled: false;
+            }
+
+            Button {
+                icon: Icons.tabletop;
+                text: "Small";
+                size: ButtonSize.small;
+            }
+
+            Button {
+                icon: Icons.refresh;
+                label: "Refresh";
+                size: ButtonSize.small;
+            }
+
+            Button {
+                icon: Icons.confirm;
+                text: "Disabled";
+                size: ButtonSize.small;
+                enabled: false;
+            }
+
+            Button {
+                icon: Icons.confirm;
+                label: "Disabled";
+                size: ButtonSize.small;
+                enabled: false;
+            }
         }
 
         HorizontalLayout {
