@@ -1,0 +1,34 @@
+import "fonts/libron/Libron-Regular.ttf";
+import "fonts/libron/Libron-Bold.ttf";
+import "fonts/libron/Libron-Italic.ttf";
+import "fonts/libron/Libron-BoldItalic.ttf";
+import "fonts/rubik/Rubik-VariableFont_wght.ttf";
+import "fonts/rubik/Rubik-Italic-VariableFont_wght.ttf";
+
+export global Theme {
+    out property <color> primary: #f89b5d;
+    out property <color> error: #f85d6d;
+    out property <color> fg-high: #e6e6e6;
+    out property <color> fg-low: #adadad;
+
+    out property <length> radius-xs: 4px;
+    out property <length> radius-sm: 8px;
+    out property <length> radius-md: 16px;
+    out property <length> radius-lg: 24px;
+    out property <length> radius-xl: 32px;
+
+    out property <string> font-body: "Libron";
+    out property <string> font-title: "Rubik";
+
+    public pure function background(level: int) -> color {
+        return self.gray(0.08 + 0.06 * level);
+    }
+
+    public pure function border(level: int) -> color {
+        return self.gray(0.10 + 0.06 * level);
+    }
+
+    pure function gray(lightness: float) -> color {
+        return rgb(lightness * 255, lightness * 255, lightness * 255);
+    }
+}

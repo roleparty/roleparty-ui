@@ -1,0 +1,52 @@
+import { Theme } from "theme.slint";
+import { MapView } from "map-view.slint";
+
+component Swatch inherits Rectangle {
+    width: 48px;
+    height: 48px;
+    border-radius: Theme.radius-sm;
+    border-width: 1px;
+    border-color: Theme.border(0);
+}
+
+export component Gallery inherits Window {
+    background: Theme.background(0);
+
+    VerticalLayout {
+        padding: 32px;
+        spacing: 16px;
+        cross-axis-alignment: start;
+
+        Text {
+            text: "Roleparty";
+            color: Theme.fg-high;
+            font-size: 32px;
+            font-family: Theme.font-title;
+            font-weight: 700;
+        }
+
+        Text {
+            text: "La table attend ses aventuriers, et le maître du jeu prépare la prochaine scène.";
+            color: Theme.fg-low;
+            font-size: 18px;
+            font-family: Theme.font-body;
+        }
+
+        HorizontalLayout {
+            spacing: 8px;
+            alignment: start;
+
+            Swatch { background: Theme.primary; }
+            Swatch { background: Theme.error; }
+            Swatch { background: Theme.fg-high; }
+            Swatch { background: Theme.fg-low; }
+            Swatch { background: Theme.background(1); }
+            Swatch { background: Theme.background(2); }
+            Swatch { background: Theme.background(3); }
+        }
+
+        MapView {
+            height: 120px;
+        }
+    }
+}

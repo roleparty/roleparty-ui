@@ -10,8 +10,8 @@ mod tests {
 
     slint::slint! {
         #[edition = "1.19"]
-        import { MapView } from "ui/map-view.slint";
-        export component MapViewTest inherits Window { MapView {} }
+        import { Gallery } from "ui/gallery.slint";
+        export { Gallery }
     }
 
     #[test]
