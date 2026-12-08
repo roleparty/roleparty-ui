@@ -1,5 +1,6 @@
 import { Theme } from "theme.slint";
 import { MapView } from "map-view.slint";
+import { Headline, Title, Subtitle, LargeBodyText, BodyText, SmallBodyText } from "text.slint";
 
 component Swatch inherits Rectangle {
     width: 48px;
@@ -17,19 +18,25 @@ export component Gallery inherits Window {
         spacing: 16px;
         cross-axis-alignment: start;
 
-        Text {
-            text: "Roleparty";
-            color: Theme.fg-high;
-            font-size: 32px;
-            font-family: Theme.font-title;
-            font-weight: 700;
+        Headline { text: "Headline"; }
+
+        Title { text: "Title"; }
+
+        Subtitle { text: "Subtitle"; }
+
+        LargeBodyText {
+            text: "Large Body Text - Lorem ipsum dolor sit amet, consectetur adipiscing elit. Nam consectetur est ut rutrum venenatis. Sed pharetra libero nec ex consectetur ultricies. Nunc quis libero in velit tincidunt volutpat sit amet id lacus. Praesent id enim tincidunt, aliquam eros quis, tempor magna. Sed efficitur metus sed eleifend mattis. Nulla at dolor a tellus posuere congue. Nulla tincidunt condimentum neque, sed dignissim metus. Aliquam vel justo ullamcorper, maximus dolor vitae, eleifend sapien. Fusce non sagittis odio. Proin pretium metus justo, eget dapibus arcu gravida finibus. Mauris efficitur sapien a dolor tincidunt, et iaculis massa tristique.";
+            horizontal-stretch: 1;
         }
 
-        Text {
-            text: "La table attend ses aventuriers, et le maître du jeu prépare la prochaine scène.";
-            color: Theme.fg-low;
-            font-size: 18px;
-            font-family: Theme.font-body;
+        BodyText {
+            text: "Body Text - Proin venenatis aliquet dui, vitae ornare massa rhoncus non. Sed eget orci cursus eros maximus eleifend. Aenean mattis urna lorem, vel iaculis nisl tincidunt eu. Class aptent taciti sociosqu ad litora torquent per conubia nostra, per inceptos himenaeos. Vivamus id convallis sapien, eget ullamcorper risus. Vestibulum et hendrerit odio. Vivamus auctor sagittis lacus, ut aliquet tortor aliquet vel. Morbi euismod ipsum non auctor mattis. Nulla at sapien dapibus, interdum neque sit amet, pulvinar magna. Nunc quis nisi tellus. Praesent vehicula convallis consequat. Sed convallis ex diam, vel laoreet nulla consectetur suscipit.";
+            horizontal-stretch: 1;
+        }
+
+        SmallBodyText {
+            text: "Small Body Text - Maecenas pulvinar fermentum nibh ac vehicula. Sed eget mauris at mi semper laoreet. In hac habitasse platea dictumst. Suspendisse ornare gravida ex, vehicula tristique sem lobortis sed. Pellentesque sagittis augue arcu, vitae luctus felis semper eget. Aliquam erat volutpat. Nunc hendrerit magna ac pretium ullamcorper. Phasellus eget arcu eros. Fusce egestas, magna vitae rutrum bibendum, metus ligula fringilla lorem, eu faucibus libero urna ac ipsum.";
+            horizontal-stretch: 1;
         }
 
         HorizontalLayout {
