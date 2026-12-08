@@ -5,6 +5,8 @@ import { Icon } from "icon.slint";
 export component Loader {
     in property <length> size: 24px;
 
+    width: root.size;
+    height: root.size;
     accessible-role: progress-indicator;
     accessible-label: "Loading";
 
