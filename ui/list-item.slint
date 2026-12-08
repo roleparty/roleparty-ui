@@ -1,32 +1,7 @@
 import { Theme } from "theme.slint";
-import { Icon } from "icon.slint";
 import { Title, Subtitle } from "text.slint";
 
-export component Card {
-    Rectangle {
-        background: Theme.background(1);
-        border-radius: Theme.radius-sm;
-
-        VerticalLayout {
-            padding: 16px;
-            spacing: 8px;
-
-            @children
-        }
-    }
-}
-
-export component Divider {
-    height: 2px;
-    horizontal-stretch: 1;
-
-    Rectangle {
-        background: Theme.border(1);
-    }
-}
-
 export component ListItem {
-    in property <image> icon;
     in property <string> title;
     in property <string> subtitle;
 
@@ -44,28 +19,19 @@ export component ListItem {
         background: touch.pressed ? Theme.background(3) : touch.has-hover || focus.has-focus ? Theme.background(2) : transparent;
         animate background { duration: 150ms; easing: ease-out; }
 
-        HorizontalLayout {
+        VerticalLayout {
             padding: 8px;
-            spacing: 12px;
+            spacing: 2px;
+            alignment: center;
 
-            Icon {
-                source: root.icon;
-                tint: Theme.primary;
+            Title {
+                text: root.title;
+                horizontal-stretch: 1;
             }
 
-            VerticalLayout {
-                alignment: center;
-                spacing: 2px;
-
-                Title {
-                    text: root.title;
-                    horizontal-stretch: 1;
-                }
-
-                if root.subtitle != "": Subtitle {
-                    text: root.subtitle;
-                    horizontal-stretch: 1;
-                }
+            if root.subtitle != "": Subtitle {
+                text: root.subtitle;
+                horizontal-stretch: 1;
             }
         }
     }

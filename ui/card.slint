@@ -1,0 +1,15 @@
+import { Theme } from "theme.slint";
+
+export component Card {
+    Rectangle {
+        background: Theme.background(1);
+        border-radius: Theme.radius-sm;
+
+        VerticalLayout {
+            padding: 4px;
+            spacing: 4px;
+
+            @children
+        }
+    }
+}
