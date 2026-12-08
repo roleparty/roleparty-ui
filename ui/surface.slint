@@ -1,0 +1,89 @@
+import { Theme } from "theme.slint";
+import { Icon } from "icon.slint";
+import { Title, Subtitle } from "text.slint";
+
+export component Card {
+    Rectangle {
+        background: Theme.background(1);
+        border-radius: Theme.radius-sm;
+
+        VerticalLayout {
+            padding: 16px;
+            spacing: 8px;
+
+            @children
+        }
+    }
+}
+
+export component Divider {
+    height: 2px;
+    horizontal-stretch: 1;
+
+    Rectangle {
+        background: Theme.border(1);
+    }
+}
+
+export component ListItem {
+    in property <image> icon;
+    in property <string> title;
+    in property <string> subtitle;
+
+    callback clicked();
+
+    horizontal-stretch: 1;
+    accessible-role: list-item;
+    accessible-label: root.title;
+    accessible-action-default => {
+        root.clicked();
+    }
+
+    Rectangle {
+        border-radius: Theme.radius-xs;
+        background: touch.pressed ? Theme.background(3) : touch.has-hover || focus.has-focus ? Theme.background(2) : transparent;
+        animate background { duration: 150ms; easing: ease-out; }
+
+        HorizontalLayout {
+            padding: 8px;
+            spacing: 12px;
+
+            Icon {
+                source: root.icon;
+                tint: Theme.primary;
+            }
+
+            VerticalLayout {
+                alignment: center;
+                spacing: 2px;
+
+                Title {
+                    text: root.title;
+                    horizontal-stretch: 1;
+                }
+
+                if root.subtitle != "": Subtitle {
+                    text: root.subtitle;
+                    horizontal-stretch: 1;
+                }
+            }
+        }
+    }
+
+    focus := FocusScope {
+        key-pressed(event) => {
+            if (event.text == " " || event.text == "\n") {
+                root.clicked();
+                return accept;
+            }
+            reject
+        }
+    }
+
+    touch := TouchArea {
+        mouse-cursor: pointer;
+        clicked => {
+            root.clicked();
+        }
+    }
+}

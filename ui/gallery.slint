@@ -5,6 +5,7 @@ import { Icon } from "icon.slint";
 import { BrandIcon } from "brand.slint";
 import { Loader } from "loader.slint";
 import { Button, ButtonSize } from "button.slint";
+import { Card, Divider, ListItem } from "surface.slint";
 import { Headline, Title, Subtitle, LargeBodyText, BodyText, SmallBodyText } from "text.slint";
 
 component Swatch inherits Rectangle {
@@ -136,6 +137,28 @@ export component Gallery inherits Window {
                 label: "Disabled";
                 size: ButtonSize.small;
                 enabled: false;
+            }
+        }
+
+        Card {
+            width: 360px;
+
+            Title { text: "Tables"; }
+
+            for table[index] in [
+                { name: "192.168.1.12:7878", fingerprint: "a3f9 07c2 5be1 9d44" },
+                { name: "192.168.1.14:7878", fingerprint: "6e10 b8d3 02af 7c55" },
+                { name: "A table with a very long name that does not fit", fingerprint: "" },
+            ]: VerticalLayout {
+                spacing: 8px;
+
+                if index > 0: Divider { }
+
+                ListItem {
+                    icon: Icons.tabletop;
+                    title: table.name;
+                    subtitle: table.fingerprint;
+                }
             }
         }
 
