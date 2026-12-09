@@ -8,6 +8,8 @@ import { Button, ButtonSize } from "button.slint";
 import { Card } from "card.slint";
 import { Divider } from "divider.slint";
 import { ListItem } from "list-item.slint";
+import { ScrollableVerticalLayout } from "scrollable-vertical-layout.slint";
+import { ScrollableHorizontalLayout } from "scrollable-horizontal-layout.slint";
 import { Headline, Title, Subtitle, LargeBodyText, BodyText, SmallBodyText } from "text.slint";
 
 component Swatch inherits Rectangle {
@@ -23,174 +25,166 @@ export component Gallery inherits Window {
     preferred-height: 800px;
     background: Theme.background(0);
 
-    Flickable {
-        width: 100%;
-        height: 100%;
-        content-width: self.width;
+    ScrollableVerticalLayout {
+        content-padding: 32px;
+        spacing: 16px;
 
-        VerticalLayout {
-            padding: 32px;
+        Headline { text: "Headline"; }
+
+        Title { text: "Title"; }
+
+        Subtitle { text: "Subtitle"; }
+
+        LargeBodyText {
+            text: "Large Body Text - Lorem ipsum dolor sit amet, consectetur adipiscing elit. Nam consectetur est ut rutrum venenatis. Sed pharetra libero nec ex consectetur ultricies. Nunc quis libero in velit tincidunt volutpat sit amet id lacus. Praesent id enim tincidunt, aliquam eros quis, tempor magna. Sed efficitur metus sed eleifend mattis. Nulla at dolor a tellus posuere congue. Nulla tincidunt condimentum neque, sed dignissim metus. Aliquam vel justo ullamcorper, maximus dolor vitae, eleifend sapien. Fusce non sagittis odio. Proin pretium metus justo, eget dapibus arcu gravida finibus. Mauris efficitur sapien a dolor tincidunt, et iaculis massa tristique.";
+            horizontal-stretch: 1;
+        }
+
+        BodyText {
+            text: "Body Text - Proin venenatis aliquet dui, vitae ornare massa rhoncus non. Sed eget orci cursus eros maximus eleifend. Aenean mattis urna lorem, vel iaculis nisl tincidunt eu. Class aptent taciti sociosqu ad litora torquent per conubia nostra, per inceptos himenaeos. Vivamus id convallis sapien, eget ullamcorper risus. Vestibulum et hendrerit odio. Vivamus auctor sagittis lacus, ut aliquet tortor aliquet vel. Morbi euismod ipsum non auctor mattis. Nulla at sapien dapibus, interdum neque sit amet, pulvinar magna. Nunc quis nisi tellus. Praesent vehicula convallis consequat. Sed convallis ex diam, vel laoreet nulla consectetur suscipit.";
+            horizontal-stretch: 1;
+        }
+
+        SmallBodyText {
+            text: "Small Body Text - Maecenas pulvinar fermentum nibh ac vehicula. Sed eget mauris at mi semper laoreet. In hac habitasse platea dictumst. Suspendisse ornare gravida ex, vehicula tristique sem lobortis sed. Pellentesque sagittis augue arcu, vitae luctus felis semper eget. Aliquam erat volutpat. Nunc hendrerit magna ac pretium ullamcorper. Phasellus eget arcu eros. Fusce egestas, magna vitae rutrum bibendum, metus ligula fringilla lorem, eu faucibus libero urna ac ipsum.";
+            horizontal-stretch: 1;
+        }
+
+        Divider { }
+
+        HorizontalLayout {
             spacing: 16px;
             alignment: start;
+            cross-axis-alignment: center;
 
-            Headline { text: "Headline"; }
+            BrandIcon { }
+            Icon { source: Icons.tabletop; }
+            Icon { source: Icons.map; }
+            Icon { source: Icons.refresh; }
+            Icon { source: Icons.confirm; tint: Theme.primary; }
+            Icon { source: Icons.cancel; tint: Theme.error; }
+            Loader { }
+        }
 
-            Title { text: "Title"; }
+        Divider { }
 
-            Subtitle { text: "Subtitle"; }
+        ScrollableHorizontalLayout {
+            spacing: 8px;
+            cross-axis-alignment: center;
 
-            LargeBodyText {
-                text: "Large Body Text - Lorem ipsum dolor sit amet, consectetur adipiscing elit. Nam consectetur est ut rutrum venenatis. Sed pharetra libero nec ex consectetur ultricies. Nunc quis libero in velit tincidunt volutpat sit amet id lacus. Praesent id enim tincidunt, aliquam eros quis, tempor magna. Sed efficitur metus sed eleifend mattis. Nulla at dolor a tellus posuere congue. Nulla tincidunt condimentum neque, sed dignissim metus. Aliquam vel justo ullamcorper, maximus dolor vitae, eleifend sapien. Fusce non sagittis odio. Proin pretium metus justo, eget dapibus arcu gravida finibus. Mauris efficitur sapien a dolor tincidunt, et iaculis massa tristique.";
-                horizontal-stretch: 1;
+            Button {
+                icon: Icons.tabletop;
+                text: "Large";
+                size: ButtonSize.large;
             }
 
-            BodyText {
-                text: "Body Text - Proin venenatis aliquet dui, vitae ornare massa rhoncus non. Sed eget orci cursus eros maximus eleifend. Aenean mattis urna lorem, vel iaculis nisl tincidunt eu. Class aptent taciti sociosqu ad litora torquent per conubia nostra, per inceptos himenaeos. Vivamus id convallis sapien, eget ullamcorper risus. Vestibulum et hendrerit odio. Vivamus auctor sagittis lacus, ut aliquet tortor aliquet vel. Morbi euismod ipsum non auctor mattis. Nulla at sapien dapibus, interdum neque sit amet, pulvinar magna. Nunc quis nisi tellus. Praesent vehicula convallis consequat. Sed convallis ex diam, vel laoreet nulla consectetur suscipit.";
-                horizontal-stretch: 1;
+            Button {
+                icon: Icons.refresh;
+                label: "Refresh";
+                size: ButtonSize.large;
             }
 
-            SmallBodyText {
-                text: "Small Body Text - Maecenas pulvinar fermentum nibh ac vehicula. Sed eget mauris at mi semper laoreet. In hac habitasse platea dictumst. Suspendisse ornare gravida ex, vehicula tristique sem lobortis sed. Pellentesque sagittis augue arcu, vitae luctus felis semper eget. Aliquam erat volutpat. Nunc hendrerit magna ac pretium ullamcorper. Phasellus eget arcu eros. Fusce egestas, magna vitae rutrum bibendum, metus ligula fringilla lorem, eu faucibus libero urna ac ipsum.";
-                horizontal-stretch: 1;
+            Button {
+                icon: Icons.confirm;
+                text: "Disabled";
+                size: ButtonSize.large;
+                enabled: false;
             }
 
-            Divider { }
-
-            HorizontalLayout {
-                spacing: 16px;
-                alignment: start;
-                cross-axis-alignment: center;
-
-                BrandIcon { }
-                Icon { source: Icons.tabletop; }
-                Icon { source: Icons.map; }
-                Icon { source: Icons.refresh; }
-                Icon { source: Icons.confirm; tint: Theme.primary; }
-                Icon { source: Icons.cancel; tint: Theme.error; }
-                Loader { }
+            Button {
+                icon: Icons.confirm;
+                label: "Disabled";
+                size: ButtonSize.large;
+                enabled: false;
             }
 
-            Divider { }
+            Button {
+                icon: Icons.tabletop;
+                text: "Normal";
+            }
 
-            HorizontalLayout {
+            Button {
+                icon: Icons.refresh;
+                label: "Refresh";
+            }
+
+            Button {
+                icon: Icons.confirm;
+                text: "Disabled";
+                enabled: false;
+            }
+
+            Button {
+                icon: Icons.confirm;
+                label: "Disabled";
+                enabled: false;
+            }
+
+            Button {
+                icon: Icons.tabletop;
+                text: "Small";
+                size: ButtonSize.small;
+            }
+
+            Button {
+                icon: Icons.refresh;
+                label: "Refresh";
+                size: ButtonSize.small;
+            }
+
+            Button {
+                icon: Icons.confirm;
+                text: "Disabled";
+                size: ButtonSize.small;
+                enabled: false;
+            }
+
+            Button {
+                icon: Icons.confirm;
+                label: "Disabled";
+                size: ButtonSize.small;
+                enabled: false;
+            }
+        }
+
+        Divider { }
+
+        Card {
+            width: 360px;
+
+            for table[index] in [
+                { name: "192.168.1.12:7878", fingerprint: "a3f9 07c2 5be1 9d44" },
+                { name: "192.168.1.14:7878", fingerprint: "6e10 b8d3 02af 7c55" },
+                { name: "A table with a very long name that does not fit", fingerprint: "" },
+            ]: VerticalLayout {
                 spacing: 8px;
-                alignment: start;
-                cross-axis-alignment: center;
 
-                Button {
-                    icon: Icons.tabletop;
-                    text: "Large";
-                    size: ButtonSize.large;
-                }
-
-                Button {
-                    icon: Icons.refresh;
-                    label: "Refresh";
-                    size: ButtonSize.large;
-                }
-
-                Button {
-                    icon: Icons.confirm;
-                    text: "Disabled";
-                    size: ButtonSize.large;
-                    enabled: false;
-                }
-
-                Button {
-                    icon: Icons.confirm;
-                    label: "Disabled";
-                    size: ButtonSize.large;
-                    enabled: false;
-                }
-
-                Button {
-                    icon: Icons.tabletop;
-                    text: "Normal";
-                }
-
-                Button {
-                    icon: Icons.refresh;
-                    label: "Refresh";
-                }
-
-                Button {
-                    icon: Icons.confirm;
-                    text: "Disabled";
-                    enabled: false;
-                }
-
-                Button {
-                    icon: Icons.confirm;
-                    label: "Disabled";
-                    enabled: false;
-                }
-
-                Button {
-                    icon: Icons.tabletop;
-                    text: "Small";
-                    size: ButtonSize.small;
-                }
-
-                Button {
-                    icon: Icons.refresh;
-                    label: "Refresh";
-                    size: ButtonSize.small;
-                }
-
-                Button {
-                    icon: Icons.confirm;
-                    text: "Disabled";
-                    size: ButtonSize.small;
-                    enabled: false;
-                }
-
-                Button {
-                    icon: Icons.confirm;
-                    label: "Disabled";
-                    size: ButtonSize.small;
-                    enabled: false;
+                ListItem {
+                    title: table.name;
+                    subtitle: table.fingerprint;
                 }
             }
+        }
 
-            Divider { }
+        Divider { }
 
-            Card {
-                width: 360px;
+        HorizontalLayout {
+            spacing: 8px;
+            alignment: start;
 
-                for table[index] in [
-                    { name: "192.168.1.12:7878", fingerprint: "a3f9 07c2 5be1 9d44" },
-                    { name: "192.168.1.14:7878", fingerprint: "6e10 b8d3 02af 7c55" },
-                    { name: "A table with a very long name that does not fit", fingerprint: "" },
-                ]: VerticalLayout {
-                    spacing: 8px;
+            Swatch { background: Theme.primary; }
+            Swatch { background: Theme.error; }
+            Swatch { background: Theme.fg-high; }
+            Swatch { background: Theme.fg-low; }
+            Swatch { background: Theme.background(1); }
+            Swatch { background: Theme.background(2); }
+            Swatch { background: Theme.background(3); }
+        }
 
-                    ListItem {
-                        title: table.name;
-                        subtitle: table.fingerprint;
-                    }
-                }
-            }
+        Divider { }
 
-            Divider { }
-
-            HorizontalLayout {
-                spacing: 8px;
-                alignment: start;
-
-                Swatch { background: Theme.primary; }
-                Swatch { background: Theme.error; }
-                Swatch { background: Theme.fg-high; }
-                Swatch { background: Theme.fg-low; }
-                Swatch { background: Theme.background(1); }
-                Swatch { background: Theme.background(2); }
-                Swatch { background: Theme.background(3); }
-            }
-
-            Divider { }
-
-            MapView {
-                height: 120px;
-            }
+        MapView {
+            height: 120px;
         }
     }
 }

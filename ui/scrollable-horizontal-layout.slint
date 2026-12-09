@@ -1,0 +1,27 @@
+export component ScrollableHorizontalLayout {
+    in property <length> spacing;
+    in property <length> content-padding;
+    in property <LayoutAlignment> alignment: LayoutAlignment.start;
+    in property <CrossAxisAlignment> cross-axis-alignment: CrossAxisAlignment.stretch;
+
+    preferred-width: 100%;
+    preferred-height: layout.preferred-height;
+    min-height: layout.min-height;
+
+    Flickable {
+        width: 100%;
+        height: 100%;
+        content-width: max(self.width, layout.preferred-width);
+        content-height: self.height;
+        mouse-drag-pan-enabled: false;
+
+        layout := HorizontalLayout {
+            padding: root.content-padding;
+            spacing: root.spacing;
+            alignment: root.alignment;
+            cross-axis-alignment: root.cross-axis-alignment;
+
+            @children
+        }
+    }
+}
