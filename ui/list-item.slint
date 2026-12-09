@@ -17,7 +17,7 @@ export component ListItem {
     Rectangle {
         border-radius: Theme.radius-xs;
         background: touch.pressed ? Theme.background(3) : touch.has-hover || focus.has-focus ? Theme.background(2) : transparent;
-        animate background { duration: 150ms; easing: ease-out; }
+        animate background { duration: touch.pressed ? 0ms : 150ms; easing: ease-out; }
 
         VerticalLayout {
             padding: 8px;

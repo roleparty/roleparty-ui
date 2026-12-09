@@ -36,9 +36,10 @@ export component Button {
     Rectangle {
         border-radius: Theme.radius-sm;
         border-width: 2px;
-        background: !root.enabled ? Theme.background(1).with-alpha(0.5) : touch.pressed ? Theme.background(2) : Theme.background(1);
+        background: !root.enabled ? Theme.background(1).with-alpha(0.5) : touch.pressed ? Theme.background(0) : Theme.background(1);
         border-color: !root.enabled ? Theme.border(1).with-alpha(0.5) : touch.has-hover || focus.has-focus ? Theme.border(2) : Theme.border(1);
-        animate background, border-color { duration: 150ms; easing: ease-out; }
+        animate background { duration: touch.pressed ? 0ms : 150ms; easing: ease-out; }
+        animate border-color { duration: 150ms; easing: ease-out; }
 
         HorizontalLayout {
             padding-left: root.content-padding;
