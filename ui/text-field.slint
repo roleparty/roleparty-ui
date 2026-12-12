@@ -1,0 +1,161 @@
+import { Theme } from "theme.slint";
+import { Icon } from "icon.slint";
+import { Icons } from "icons.slint";
+
+export component TextField {
+    in property <string> label;
+    in property <image> icon;
+    in property <string> placeholder;
+    in property <string> error;
+    in property <bool> enabled: true;
+    in property <bool> required;
+    in property <InputType> input-type: InputType.text;
+    in-out property <string> text <=> input.text;
+
+    callback edited(string);
+    callback accepted(string);
+
+    property <bool> focused: input.has-focus;
+    property <bool> has-error: root.enabled && root.error != "";
+    property <color> icon-tint: !root.enabled ? Theme.fg-high.with-alpha(0.5) : root.has-error ? Theme.error : Theme.primary;
+
+    min-width: 160px;
+    forward-focus: input;
+    accessible-role: AccessibleRole.text-input;
+    accessible-label: root.label;
+    accessible-value: root.text;
+    accessible-placeholder-text: root.placeholder;
+    accessible-enabled: root.enabled;
+
+    touch := TouchArea {
+        enabled: root.enabled;
+        mouse-cursor: root.enabled ? MouseCursor.text : MouseCursor.default;
+        clicked => {
+            input.focus();
+        }
+
+        Rectangle {
+            border-radius: Theme.radius-sm;
+            border-width: 2px;
+            background: !root.enabled ? Theme.background(1).with-alpha(0.5) : Theme.background(1);
+            border-color: root.has-error ? Theme.error : root.focused ? Theme.border(3) : touch.has-hover ? Theme.border(2) : Theme.border(1);
+            animate border-color { duration: 150ms; easing: ease-out; }
+
+            VerticalLayout {
+                padding: 2px;
+
+                HorizontalLayout {
+                    padding: 8px;
+                    spacing: 8px;
+                    height: 36px;
+                    alignment: start;
+                    cross-axis-alignment: center;
+
+                    if root.icon.width > 0: Icon {
+                        source: root.icon;
+                        size: 20px;
+                        tint: root.icon-tint;
+                    }
+
+                    HorizontalLayout {
+                        padding-top: 2px;
+                        spacing: 8px;
+                        cross-axis-alignment: center;
+
+                        Text {
+                            text: root.label;
+                            font-family: Theme.font-body;
+                            font-size: 14px;
+                            letter-spacing: 0.2px;
+                            color: !root.enabled ? Theme.fg-low.with-alpha(0.5) : root.focused ? Theme.fg-high : Theme.fg-low;
+                            vertical-alignment: center;
+                            overflow: elide;
+                            animate color { duration: 150ms; }
+                        }
+
+                        if root.required: Icon {
+                            source: Icons.asterisk;
+                            size: 10px;
+                            tint: root.icon-tint;
+                        }
+                    }
+                }
+
+                Rectangle {
+                    height: 2px;
+                    background: Theme.border(1);
+                }
+
+                HorizontalLayout {
+                    padding-left: 10px;
+                    padding-right: 10px;
+                    height: 36px;
+
+                    Rectangle {
+                        if root.text == "": Text {
+                            width: 100%;
+                            height: 100%;
+                            text: root.placeholder;
+                            font-family: Theme.font-body;
+                            font-size: 14px;
+                            letter-spacing: 0.2px;
+                            color: Theme.fg-low.with-alpha(root.enabled ? 0.7 : 0.4);
+                            vertical-alignment: center;
+                            overflow: elide;
+                            accessible-role: none;
+                        }
+
+                        input := TextInput {
+                            width: 100%;
+                            height: 100%;
+                            enabled: root.enabled;
+                            input-type: root.input-type;
+                            font-family: Theme.font-body;
+                            font-size: 14px;
+                            letter-spacing: 0.2px;
+                            color: root.enabled ? Theme.fg-high : Theme.fg-high.with-alpha(0.5);
+                            selection-background-color: Theme.primary.with-alpha(0.4);
+                            selection-foreground-color: Theme.fg-high;
+                            vertical-alignment: center;
+                            accessible-role: none;
+                            edited => {
+                                root.edited(self.text);
+                            }
+                            accepted => {
+                                root.accepted(self.text);
+                            }
+                        }
+                    }
+                }
+            }
+        }
+    }
+
+    if root.has-error: Rectangle {
+        x: 0;
+        y: -self.height - 6px;
+        width: root.width;
+        height: bubble.preferred-height;
+        border-radius: Theme.radius-xs;
+        background: Theme.error;
+        opacity: root.focused || touch.has-hover ? 1 : 0;
+        animate opacity { duration: 150ms; easing: ease-out; }
+
+        bubble := VerticalLayout {
+            padding-left: 10px;
+            padding-right: 10px;
+            padding-top: 6px;
+            padding-bottom: 6px;
+
+            Text {
+                text: root.error;
+                font-family: Theme.font-body;
+                font-size: 12px;
+                letter-spacing: 0.2px;
+                font-weight: 500;
+                color: Theme.background(0);
+                wrap: word-wrap;
+            }
+        }
+    }
+}

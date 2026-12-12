@@ -8,6 +8,7 @@ import { Button, ButtonSize } from "button.slint";
 import { Card } from "card.slint";
 import { Divider } from "divider.slint";
 import { ListItem } from "list-item.slint";
+import { TextField } from "text-field.slint";
 import { ScrollableVerticalLayout } from "scrollable-vertical-layout.slint";
 import { ScrollableHorizontalLayout } from "scrollable-horizontal-layout.slint";
 import { Headline, Title, Subtitle, LargeBodyText, BodyText, SmallBodyText } from "text.slint";
@@ -163,6 +164,56 @@ export component Gallery inherits Window {
                     title: table.name;
                     subtitle: table.fingerprint;
                 }
+            }
+        }
+
+        Divider { }
+
+        HorizontalLayout {
+            spacing: 16px;
+            alignment: start;
+
+            TextField {
+                width: 260px;
+                label: "Email address";
+                icon: Icons.at;
+                placeholder: "gimli@roleparty.app";
+            }
+
+            TextField {
+                width: 260px;
+                label: "Code";
+                icon: Icons.tag;
+                text: "ABCD";
+                error: "This code is not valid. Check the email you received.";
+            }
+
+            TextField {
+                width: 260px;
+                label: "Disabled";
+                icon: Icons.at;
+                text: "legolas@roleparty.app";
+                enabled: false;
+            }
+        }
+
+        HorizontalLayout {
+            spacing: 16px;
+            alignment: start;
+
+            TextField {
+                width: 260px;
+                label: "Display name";
+                icon: Icons.account;
+                placeholder: "Gimli";
+                required: true;
+            }
+
+            TextField {
+                width: 260px;
+                label: "Campaign name";
+                required: true;
+                error: "A campaign needs a name.";
             }
         }
 
